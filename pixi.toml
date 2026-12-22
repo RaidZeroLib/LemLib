@@ -1,0 +1,20 @@
+[workspace]
+name = "LemLib"
+requires-pixi = ">=0.86"
+channels = ["https://prefix.dev/ryan4253/raidzerolib", "https://prefix.dev/conda-forge"]
+platforms = ["linux-64"]
+
+[environments.pros.dependencies]
+v5-cmake = "*"
+v5-gcc = "*"
+pros = "4.*"
+fmt-v5 = "10.*"
+ccache = "*"
+
+[activation.env]
+CMAKE_C_COMPILER_LAUNCHER = "ccache"
+CMAKE_CXX_COMPILER_LAUNCHER = "ccache"
+CCACHE_DEPEND = "1"
+
+[tool.v5.program.LemLib-example]
+environment = "pros"

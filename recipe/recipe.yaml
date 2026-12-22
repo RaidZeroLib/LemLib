@@ -1,0 +1,36 @@
+package:
+  name: lemlib
+  version: 0.5.7
+
+source:
+  path: ..
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - v5-cmake install LemLib
+
+requirements:
+  build:
+    - v5-cmake
+    - v5-gcc
+    - pros 4.*
+    - fmt-v5 10.*
+  run:
+    - v5-cmake
+    - pros 4.*
+    - fmt-v5 10.*
+
+tests:
+  - requirements:
+      run:
+        - v5-gcc
+    script:
+      - v5-cmake check-library LemLib
+
+about:
+  license: MIT
+  license_file: LICENSE
+  repository: https://github.com/LemLib/LemLib
+  summary: An easy to use and feature-rich PROS template for the Vex V5
